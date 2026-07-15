@@ -1,7 +1,9 @@
-﻿namespace Pcf.GivingToCustomer.Core.Domain
+﻿using MongoDB.Bson.Serialization.Attributes;
+
+namespace Pcf.GivingToCustomer.Core.Domain
 {
-    public class Preference
-        :BaseEntity
+    [BsonIgnoreExtraElements]
+    public class Preference : BaseEntity
     {
         public string Name { get; set; }
     }
