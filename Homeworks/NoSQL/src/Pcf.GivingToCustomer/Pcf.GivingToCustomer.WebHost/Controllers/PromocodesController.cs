@@ -15,27 +15,27 @@ namespace Pcf.GivingToCustomer.WebHost.Controllers
     /// </summary>
     [ApiController]
     [Route("api/v1/[controller]")]
-    public class PromocodesController
+    public class PromocodesController 
         : ControllerBase
     {
         private readonly IRepository<PromoCode> _promoCodesRepository;
         private readonly IRepository<Preference> _preferencesRepository;
         private readonly IRepository<Customer> _customersRepository;
 
-        public PromocodesController(IRepository<PromoCode> promoCodesRepository, 
+        public PromocodesController(IRepository<PromoCode> promoCodesRepository,
             IRepository<Preference> preferencesRepository, IRepository<Customer> customersRepository)
         {
             _promoCodesRepository = promoCodesRepository;
             _preferencesRepository = preferencesRepository;
             _customersRepository = customersRepository;
         }
-        
+
         /// <summary>
         /// Получить все промокоды
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        public async Task<ActionResult<List<PromoCodeShortResponse>>> GetPromocodesAsync()
+        public async Task<ActionResult<IEnumerable<PromoCodeShortResponse>>> GetPromocodesAsync()
         {
             var promocodes = await _promoCodesRepository.GetAllAsync();
 
@@ -51,7 +51,7 @@ namespace Pcf.GivingToCustomer.WebHost.Controllers
 
             return Ok(response);
         }
-        
+
         /// <summary>
         /// Создать промокод и выдать его клиентам с указанным предпочтением
         /// </summary>
@@ -69,8 +69,7 @@ namespace Pcf.GivingToCustomer.WebHost.Controllers
 
             //  Получаем клиентов с этим предпочтением:
             var customers = await _customersRepository
-                .GetWhere(d => d.Preferences.Any(x =>
-                    x.Preference.Id == preference.Id));
+                .GetWhere(d => d.Preferences.Any(x => x.PreferenceId == preference.Id));
 
             PromoCode promoCode = PromoCodeMapper.MapFromModel(request, preference, customers);
 
