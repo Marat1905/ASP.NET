@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Pcf.Administration.Core.Abstractions.Repositories;
+using Pcf.Administration.Core.Abstractions.Services;
 using Pcf.Administration.Core.Domain.Administration;
 using Pcf.Administration.WebHost.Models;
 
@@ -17,10 +18,12 @@ namespace Pcf.Administration.WebHost.Controllers
     public class EmployeesController
         : ControllerBase
     {
+        private readonly IEmployeeService _employeeService;
         private readonly IRepository<Employee> _employeeRepository;
 
-        public EmployeesController(IRepository<Employee> employeeRepository)
+        public EmployeesController(IEmployeeService employeeService, IRepository<Employee> employeeRepository)
         {
+            _employeeService = employeeService;
             _employeeRepository = employeeRepository;
         }
 
@@ -83,15 +86,7 @@ namespace Pcf.Administration.WebHost.Controllers
 
         public async Task<IActionResult> UpdateAppliedPromocodesAsync(Guid id)
         {
-            var employee = await _employeeRepository.GetByIdAsync(id);
-
-            if (employee == null)
-                return NotFound();
-
-            employee.AppliedPromocodesCount++;
-
-            await _employeeRepository.UpdateAsync(employee);
-
+            await _employeeService.UpdateAppliedPromocodesCountAsync(id);
             return Ok();
         }
     }

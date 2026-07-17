@@ -1,9 +1,11 @@
-﻿using System;
-using System.Threading.Tasks;
-using FluentAssertions;
+﻿using FluentAssertions;
+using Pcf.Administration.Core.Abstractions.Repositories;
+using Pcf.Administration.Core.Abstractions.Services;
 using Pcf.Administration.Core.Domain.Administration;
 using Pcf.Administration.DataAccess.Repositories;
 using Pcf.Administration.WebHost.Controllers;
+using System;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace Pcf.Administration.IntegrationTests.Components.WebHost.Controllers
@@ -13,11 +15,12 @@ namespace Pcf.Administration.IntegrationTests.Components.WebHost.Controllers
     {
         private EfRepository<Employee> _employeesRepository;
         private EmployeesController _employeesController;
+        private IEmployeeService _employeeService;
 
         public EmployeesControllerTests(EfDatabaseFixture efDatabaseFixture)
         {
             _employeesRepository = new EfRepository<Employee>(efDatabaseFixture.DbContext);
-            _employeesController = new EmployeesController(_employeesRepository);
+            _employeesController = new EmployeesController(_employeeService,_employeesRepository);
         }
 
         [Fact]

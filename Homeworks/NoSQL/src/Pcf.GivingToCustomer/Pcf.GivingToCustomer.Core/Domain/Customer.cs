@@ -1,9 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using MongoDB.Bson.Serialization.Attributes;
+using System.Collections.Generic;
 
 namespace Pcf.GivingToCustomer.Core.Domain
 {
-    public class Customer
-        :BaseEntity
+    [BsonIgnoreExtraElements]
+    public class Customer : BaseEntity
     {
         public string FirstName { get; set; }
         public string LastName { get; set; }
@@ -12,8 +13,10 @@ namespace Pcf.GivingToCustomer.Core.Domain
 
         public string Email { get; set; }
 
-        public virtual ICollection<CustomerPreference> Preferences { get; set; }
-        
-        public virtual ICollection<PromoCodeCustomer> PromoCodes { get; set; }
+        [BsonElement("preferences")]
+        public virtual ICollection<CustomerPreference> Preferences { get; set; } = new List<CustomerPreference>();
+
+        [BsonElement("promoCodes")]
+        public virtual ICollection<PromoCodeCustomer> PromoCodes { get; set; } = new List<PromoCodeCustomer>();
     }
 }
