@@ -25,12 +25,14 @@ namespace Pcf.GivingToCustomer.WebHost.Models
             Email = customer.Email;
             FirstName = customer.FirstName;
             LastName = customer.LastName;
-            Preferences = customer.Preferences.Select(x => new PreferenceResponse()
+
+            Preferences = customer.Preferences?.Select(x => new PreferenceResponse()
             {
                 Id = x.PreferenceId,
                 Name = x.Preference.Name
-            }).ToList();
-            PromoCodes = customer.PromoCodes.Select(x => new PromoCodeShortResponse()
+            }).ToList() ?? new List<PreferenceResponse>();
+
+            PromoCodes = customer.PromoCodes?.Select(x => new PromoCodeShortResponse()
             {
                 Id = x.PromoCode.Id,
                 Code = x.PromoCode.Code,
@@ -38,7 +40,7 @@ namespace Pcf.GivingToCustomer.WebHost.Models
                 EndDate = x.PromoCode.EndDate.ToString("yyyy-MM-dd"),
                 PartnerId = x.PromoCode.PartnerId,
                 ServiceInfo = x.PromoCode.ServiceInfo
-            }).ToList();
+            }).ToList() ?? new List<PromoCodeShortResponse>();
         }
     }
 }
